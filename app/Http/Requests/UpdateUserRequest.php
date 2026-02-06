@@ -17,7 +17,7 @@ class UpdateUserRequest extends FormRequest
         return [
             'name' => 'sometimes|string|max:255',
             'email' => 'sometimes|email|unique:users,email,' . $this->user->id,
-            'password' => ['sometimes', 'confirmed', Rules\Password::defaults()],
+            'password' => ['nullable', 'confirmed', Rules\Password::defaults()],
             'role' => 'sometimes|in:admin,user,moderator',
             'status' => 'sometimes|in:active,inactive,suspended',
             'avatar' => 'nullable|image|max:2048',

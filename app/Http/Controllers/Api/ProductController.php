@@ -8,6 +8,7 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
@@ -56,7 +57,7 @@ class ProductController extends Controller
             'category_id' => 'required|exists:categories,id',
             'images' => 'nullable|array',
             'images.*' => 'image|max:2048',
-            'status' => 'required|in:published,draft,archived',
+            // 'status' => 'required|in:published,draft,archived',
             'featured' => 'boolean',
         ]);
 
@@ -68,6 +69,7 @@ class ProductController extends Controller
             }
             $validated['images'] = $imagePaths;
         }
+        $validated['slug'] = Str::slug($validated['name']);
 
         $product = Product::create($validated);
 
@@ -89,7 +91,7 @@ class ProductController extends Controller
             'category_id' => 'sometimes|exists:categories,id',
             'images' => 'nullable|array',
             'images.*' => 'image|max:2048',
-            'status' => 'sometimes|in:published,draft,archived',
+            // 'status' => 'sometimes|in:published,draft,archived',
             'featured' => 'boolean',
         ]);
 
@@ -108,6 +110,8 @@ class ProductController extends Controller
             }
             $validated['images'] = $imagePaths;
         }
+
+        $validated['slug'] = Str::slug($validated['name']);
 
         $product->update($validated);
 

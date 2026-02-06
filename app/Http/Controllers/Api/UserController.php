@@ -39,7 +39,7 @@ class UserController extends Controller
         $sortDirection = $request->get('sort_direction', 'desc');
         $query->orderBy($sortField, $sortDirection);
 
-        $users = $query->withCount('orders')->paginate(10);
+        $users = $query->withCount('orders')->paginate($request->get('per_page', 10));
 
         return UserResource::collection($users);
     }
