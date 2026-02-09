@@ -17,6 +17,7 @@ class OrderResource extends JsonResource
         return [
             'id' => $this->id,
             'order_number' => $this->order_number,
+            'user_id' => $this->user_id,
             'user' => new UserResource($this->whenLoaded('user')),
             'total_amount' => (float) $this->total_amount,
             'status' => $this->status,
